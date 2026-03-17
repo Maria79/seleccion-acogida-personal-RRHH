@@ -3,8 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus · proceso interactivo RRHH</title>
+    <title>Nexus HR · Proceso de Selección</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            /* Paleta corporativa Nexus */
+            --nexus-primary: #0d3b66;
+            --nexus-primary-dark: #0a2e52;
+            --nexus-secondary: #1a5f7a;
+            --nexus-accent: #57a7b8;
+            --nexus-light: #f8fafc;
+            --nexus-gray-50: #f8fafc;
+            --nexus-gray-100: #f1f5f9;
+            --nexus-gray-200: #e2e8f0;
+            --nexus-gray-300: #cbd5e1;
+            --nexus-gray-400: #94a3b8;
+            --nexus-gray-500: #64748b;
+            --nexus-gray-600: #475569;
+            --nexus-gray-700: #334155;
+            --nexus-gray-800: #1e293b;
+            --nexus-gray-900: #0f172a;
+            
+            /* Estados */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --info: #3b82f6;
+            
+            /* Sombras */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            
+            /* Bordes */
+            --radius-sm: 0.375rem;
+            --radius: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            
+            /* Transiciones */
+            --transition: all 0.2s ease-in-out;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,618 +56,1585 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: #f2f4f7;
-            color: #1e2b3c;
-            line-height: 1.5;
-            padding: 2rem 1rem;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--nexus-gray-100) 0%, var(--nexus-gray-50) 100%);
+            color: var(--nexus-gray-800);
+            line-height: 1.6;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 1300px;
+            max-width: 1400px;
             margin: 0 auto;
             background: #ffffff;
-            border-radius: 1.5rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
             overflow: hidden;
-            border: 1px solid #e6eaef;
+            border: 1px solid var(--nexus-gray-200);
+            display: flex;
+            flex-direction: column;
+            min-height: 85vh;
         }
 
-        /* cabecera sobria */
+        /* Header corporativo */
         .header {
-            background: #1e2b3c;
-            padding: 1.8rem 2.5rem;
+            background: linear-gradient(135deg, var(--nexus-primary) 0%, var(--nexus-primary-dark) 100%);
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
-        .header h1 {
-            font-weight: 450;
-            font-size: 1.9rem;
-            letter-spacing: -0.02em;
-            color: #eef2f6;
-            margin-bottom: 0.25rem;
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
         }
 
-        .header p {
-            color: #9aaebb;
-            font-size: 0.95rem;
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
         }
 
-        .header strong {
-            color: #cdd9e6;
+        .header-info h1 {
+            font-weight: 500;
+            font-size: 1.5rem;
+            color: white;
+            letter-spacing: -0.01em;
+        }
+
+        .header-info p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .header-info strong {
+            color: white;
             font-weight: 500;
         }
 
-        /* menú pestañas limpias */
+        .header-meta {
+            text-align: right;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.85rem;
+        }
+
+        .header-meta .badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        /* Tabs navegación */
         .tabs {
             display: flex;
             flex-wrap: wrap;
-            background: #f8fafd;
-            border-bottom: 1px solid #dde3e9;
-            padding: 0 1.5rem;
+            background: var(--nexus-gray-50);
+            border-bottom: 1px solid var(--nexus-gray-200);
+            padding: 0 1rem;
             gap: 0.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
         }
 
         .tab-btn {
-            padding: 1rem 1.8rem;
+            padding: 1rem 1.5rem;
             background: transparent;
             border: none;
-            font-size: 0.95rem;
-            font-weight: 480;
-            color: #4d6278;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--nexus-gray-600);
             cursor: pointer;
-            transition: 0.2s;
+            transition: var(--transition);
             border-bottom: 2px solid transparent;
             margin-bottom: -1px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn::before {
+            content: attr(data-step);
+            background: var(--nexus-gray-200);
+            color: var(--nexus-gray-600);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: var(--transition);
         }
 
         .tab-btn:hover {
-            color: #1e2b3c;
-            background: #f0f4fa;
+            color: var(--nexus-primary);
+            background: var(--nexus-gray-100);
+        }
+
+        .tab-btn:hover::before {
+            background: var(--nexus-primary);
+            color: white;
         }
 
         .tab-btn.active {
-            color: #1a497c;
-            border-bottom: 2px solid #1a497c;
-            background: transparent;
-            font-weight: 500;
+            color: var(--nexus-primary);
+            border-bottom-color: var(--nexus-primary);
+            background: white;
+            font-weight: 600;
         }
 
-        /* contenido principal */
+        .tab-btn.active::before {
+            background: var(--nexus-primary);
+            color: white;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--nexus-primary);
+        }
+
+        .tab-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Contenido principal */
         .panel {
             display: none;
-            padding: 2.2rem 2.5rem;
+            padding: 2rem 2.5rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .panel.active {
             display: block;
         }
 
-        h2 {
-            font-size: 1.7rem;
-            font-weight: 420;
-            color: #1e2b3c;
-            margin-bottom: 1.75rem;
-            border-left: 4px solid #9babbc;
-            padding-left: 1.2rem;
-        }
-
-        h3 {
-            font-weight: 500;
-            font-size: 1.2rem;
-            margin: 1.8rem 0 1rem 0;
-            color: #1e3b5c;
-        }
-
-        .card-simple {
-            background: #f9fcff;
-            border: 1px solid #dfe6f0;
-            border-radius: 1rem;
-            padding: 1.5rem;
+        .panel-header {
             margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--nexus-gray-200);
         }
 
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--nexus-gray-900);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--nexus-secondary);
+            border-radius: 2px;
+        }
+
+        .panel-subtitle {
+            color: var(--nexus-gray-600);
+            font-size: 1rem;
+            max-width: 700px;
+        }
+
+        /* Cards y secciones */
+        .card {
+            background: white;
+            border: 1px solid var(--nexus-gray-200);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--nexus-gray-300);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--nexus-gray-100);
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: var(--nexus-gray-800);
+            font-size: 1.1rem;
+        }
+
+        .card-badge {
+            background: var(--nexus-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .card-badge.secondary {
+            background: var(--nexus-secondary);
+        }
+
+        .card-badge.success {
+            background: var(--success);
+        }
+
+        .card-badge.warning {
+            background: var(--warning);
+            color: var(--nexus-gray-900);
+        }
+
+        /* Grid layouts */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
+            gap: 1.5rem;
         }
 
-        /* tablas, listas, elementos interactivos */
-        .table-mini {
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Tablas profesionales */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--nexus-gray-200);
+        }
+
+        table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.95rem;
         }
 
-        .table-mini th {
+        th {
             text-align: left;
-            font-weight: 500;
-            color: #3b4f68;
-            background: #eef3f9;
-            padding: 0.7rem 0.8rem;
+            font-weight: 600;
+            color: var(--nexus-gray-700);
+            background: var(--nexus-gray-50);
+            padding: 1rem 1.25rem;
+            border-bottom: 2px solid var(--nexus-gray-200);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
         }
 
-        .table-mini td {
-            padding: 0.7rem 0.8rem;
-            border-bottom: 1px solid #e0e8f2;
+        td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--nexus-gray-100);
+            color: var(--nexus-gray-700);
         }
 
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--nexus-gray-50);
+        }
+
+        /* Badges y etiquetas */
         .badge {
-            display: inline-block;
-            background: #e3eaf2;
-            color: #1e3a5f;
-            padding: 0.2rem 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--nexus-gray-100);
+            color: var(--nexus-gray-700);
+            padding: 0.25rem 0.75rem;
             border-radius: 20px;
             font-size: 0.8rem;
-            font-weight: 460;
+            font-weight: 500;
+            border: 1px solid var(--nexus-gray-200);
         }
 
-        /* fichas valoración interactivas */
-        .rating-item {
+        .badge.primary {
+            background: rgba(13, 59, 102, 0.1);
+            color: var(--nexus-primary);
+            border-color: rgba(13, 59, 102, 0.2);
+        }
+
+        .badge.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Sistema de valoración con estrellas */
+        .rating-container {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin: 0.8rem 0;
-            padding: 0.3rem 0;
-            border-bottom: 1px dashed #cdd8e6;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--nexus-gray-100);
         }
 
-        .rating-item span:first-child {
-            font-weight: 440;
-            color: #1f3a57;
+        .rating-container:last-child {
+            border-bottom: none;
+        }
+
+        .rating-label {
+            font-weight: 500;
+            color: var(--nexus-gray-800);
+            font-size: 0.95rem;
         }
 
         .rating-stars {
             display: flex;
-            gap: 0.4rem;
+            gap: 0.35rem;
         }
 
         .star-btn {
-            background: none;
-            border: 1px solid #b6c5d9;
-            width: 2.2rem;
+            width: 2rem;
             height: 2rem;
-            border-radius: 20px;
+            border: 2px solid var(--nexus-gray-300);
+            background: white;
+            border-radius: var(--radius-sm);
             font-size: 0.8rem;
-            color: #2d4b6e;
+            font-weight: 600;
+            color: var(--nexus-gray-600);
             cursor: pointer;
-            transition: 0.1s;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .star-btn:hover {
+            border-color: var(--nexus-primary);
+            color: var(--nexus-primary);
+            background: var(--nexus-gray-50);
         }
 
         .star-btn.selected {
-            background: #1e3b5c;
-            border-color: #1e3b5c;
+            background: var(--nexus-primary);
+            border-color: var(--nexus-primary);
             color: white;
         }
 
-        .total-box {
-            margin-top: 1.5rem;
-            background: #eaf0f8;
-            padding: 1rem;
-            border-radius: 1rem;
-            font-weight: 500;
-            display: flex;
-            justify-content: space-between;
+        .star-btn.selected:hover {
+            background: var(--nexus-primary-dark);
+            border-color: var(--nexus-primary-dark);
         }
 
-        input[type="text"], textarea {
+        /* Caja de total */
+        .total-box {
+            background: linear-gradient(135deg, var(--nexus-gray-50) 0%, white 100%);
+            border: 2px solid var(--nexus-gray-200);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .total-label {
+            font-weight: 500;
+            color: var(--nexus-gray-700);
+            font-size: 1rem;
+        }
+
+        .total-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--nexus-primary);
+        }
+
+        .total-value.warning {
+            color: var(--warning);
+        }
+
+        .total-value.success {
+            color: var(--success);
+        }
+
+        /* Formularios */
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
             width: 100%;
-            padding: 0.7rem 1rem;
-            border: 1px solid #ccd8e8;
-            border-radius: 12px;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--nexus-gray-300);
+            border-radius: var(--radius);
             font-family: inherit;
+            font-size: 0.95rem;
             background: white;
-            margin: 0.5rem 0 1rem;
+            color: var(--nexus-gray-800);
+            transition: var(--transition);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--nexus-primary);
+            box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.1);
         }
 
         textarea {
-            min-height: 80px;
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--nexus-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--nexus-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--nexus-primary);
+            border: 2px solid var(--nexus-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--nexus-gray-50);
+            transform: translateY(-1px);
         }
 
         .btn-outline {
-            background: white;
-            border: 1px solid #a0b6cf;
-            padding: 0.5rem 1.5rem;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            color: #1e3b5c;
+            background: transparent;
+            color: var(--nexus-gray-700);
+            border: 2px solid var(--nexus-gray-300);
         }
 
         .btn-outline:hover {
-            background: #e6eefb;
+            border-color: var(--nexus-gray-400);
+            background: var(--nexus-gray-50);
         }
 
-        .footnote {
+        .btn-sm {
+            padding: 0.5rem 1rem;
             font-size: 0.85rem;
-            color: #62768f;
-            margin-top: 2rem;
-            border-top: 1px solid #d9e2ed;
-            padding-top: 1rem;
         }
 
-        /* checklist */
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Checklist profesional */
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
         .checklist-item {
             display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 0.5rem 0;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--nexus-gray-50);
+            border-radius: var(--radius);
+            border: 1px solid var(--nexus-gray-200);
+            transition: var(--transition);
+        }
+
+        .checklist-item:hover {
+            border-color: var(--nexus-gray-300);
+            background: white;
         }
 
         .checklist-item input[type="checkbox"] {
-            width: 1.2rem;
-            height: 1.2rem;
-            accent-color: #2c5779;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.15rem;
+            accent-color: var(--nexus-primary);
+            cursor: pointer;
         }
 
-        @media (max-width: 700px) {
-            .grid-2 { grid-template-columns: 1fr; }
-            .tabs { flex-direction: column; }
+        .checklist-label {
+            font-size: 0.95rem;
+            color: var(--nexus-gray-700);
+            line-height: 1.4;
+        }
+
+        /* Listas con iconos */
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--nexus-gray-700);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            width: 20px;
+            height: 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .feature-list.warning li::before {
+            background: var(--warning);
+            color: var(--nexus-gray-900);
+        }
+
+        /* Timeline para onboarding */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--nexus-gray-200);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0.75rem 0 0.75rem 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.05rem;
+            top: 1rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--nexus-primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--nexus-gray-200);
+        }
+
+        .timeline-time {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--nexus-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content {
+            font-size: 0.95rem;
+            color: var(--nexus-gray-700);
+        }
+
+        /* Sección de información destacada */
+        .info-box {
+            background: linear-gradient(135deg, rgba(13, 59, 102, 0.03) 0%, rgba(26, 95, 122, 0.03) 100%);
+            border-left: 4px solid var(--nexus-secondary);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: var(--nexus-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box-content {
+            color: var(--nexus-gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 1.5rem 2.5rem;
+            border-top: 1px solid var(--nexus-gray-200);
+            background: var(--nexus-gray-50);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--nexus-gray-500);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--nexus-gray-600);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--nexus-primary);
+        }
+
+        .footer-copyright {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Estados de progreso */
+        .progress-bar {
+            height: 4px;
+            background: var(--nexus-gray-200);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--nexus-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-3 { grid-template-columns: 1fr 1fr; }
+            .header { flex-direction: column; gap: 1rem; text-align: center; }
+            .header-meta { text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .container { border-radius: var(--radius-lg); }
+            .header { padding: 1.25rem 1.5rem; }
+            .tabs { padding: 0 0.5rem; }
+            .tab-btn { padding: 0.875rem 1rem; font-size: 0.85rem; }
+            .tab-btn::before { width: 20px; height: 20px; font-size: 0.7rem; }
+            .panel { padding: 1.5rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .footer { flex-direction: column; gap: 1rem; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+
+        /* Accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus visible para navegación por teclado */
+        .tab-btn:focus-visible,
+        .btn:focus-visible,
+        .star-btn:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--nexus-primary);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="header">
-        <h1>GRUPO EMPRESARIAL NEXUS · selección interactiva</h1>
-        <p><strong>Administrativo/a RRHH</strong> · módulo RRHH y RSC · curso 2025-2026 · entrega 03/03/2026</p>
-    </div>
+    <!-- Header corporativo -->
+    <header class="header">
+        <div class="header-brand">
+            <div class="header-logo">NX</div>
+            <div class="header-info">
+                <h1>Grupo Empresarial Nexus</h1>
+                <p><strong>Módulo de Selección RRHH</strong> · Proceso interactivo de gestión de talento</p>
+            </div>
+        </div>
+        <div class="header-meta">
+            <div>Curso 2025-2026</div>
+            <div style="margin: 0.25rem 0;">Entrega: <strong>03/03/2026</strong></div>
+            <span class="badge">Confidencial</span>
+        </div>
+    </header>
 
-    <div class="tabs" id="tabHeaders">
-        <button class="tab-btn active" data-tab="perfil">1. Perfil</button>
-        <button class="tab-btn" data-tab="reclutamiento">2. Reclutamiento</button>
-        <button class="tab-btn" data-tab="preseleccion">3. Preselección</button>
-        <button class="tab-btn" data-tab="pruebas">4. Pruebas</button>
-        <button class="tab-btn" data-tab="entrevista">5. Entrevista</button>
-        <button class="tab-btn" data-tab="decision">6. Decisión</button>
-        <button class="tab-btn" data-tab="acogida">7. Acogida</button>
-        <button class="tab-btn" data-tab="archivo">8. Registro</button>
-    </div>
+    <!-- Navegación por pasos -->
+    <nav class="tabs" id="tabHeaders" role="tablist">
+        <button class="tab-btn active" data-tab="perfil" data-step="1" role="tab" aria-selected="true">Perfil</button>
+        <button class="tab-btn" data-tab="reclutamiento" data-step="2" role="tab" aria-selected="false">Reclutamiento</button>
+        <button class="tab-btn" data-tab="preseleccion" data-step="3" role="tab" aria-selected="false">Preselección</button>
+        <button class="tab-btn" data-tab="pruebas" data-step="4" role="tab" aria-selected="false">Pruebas</button>
+        <button class="tab-btn" data-tab="entrevista" data-step="5" role="tab" aria-selected="false">Entrevista</button>
+        <button class="tab-btn" data-tab="decision" data-step="6" role="tab" aria-selected="false">Decisión</button>
+        <button class="tab-btn" data-tab="acogida" data-step="7" role="tab" aria-selected="false">Acogida</button>
+        <button class="tab-btn" data-tab="archivo" data-step="8" role="tab" aria-selected="false">Registro</button>
+    </nav>
 
     <!-- PANEL 1 - PERFIL -->
-    <div id="panel-perfil" class="panel active">
-        <h2>Análisis del perfil profesional</h2>
-        <div class="card-simple">
-            <p><strong>Empresa:</strong> Grupo Empresarial Nexus, S.A. · Icod de los Vinos · 85 empleados</p>
-            <p><strong>Puesto:</strong> Administrativo/a RRHH · confidencialidad, organización, competencias digitales.</p>
+    <section id="panel-perfil" class="panel active" role="tabpanel">
+        <div class="panel-header">
+            <h2>Análisis del Perfil Profesional</h2>
+            <p class="panel-subtitle">Definición de requisitos, competencias y criterios de valoración para el puesto de Administrativo/a RRHH</p>
         </div>
+        
         <div class="grid-2">
-            <div>
-                <h3>Requisitos imprescindibles</h3>
-                <table class="table-mini">
-                    <tr><th>Titulación</th><td>CFGS Administración, Asistencia a Dirección o similar</td></tr>
-                    <tr><th>Experiencia</th><td>Mínimo 1 año administrativo</td></tr>
-                    <tr><th>Informática</th><td>Office, A3/Sage</td></tr>
-                    <tr><th>Idiomas</th><td>Inglés B1 acreditado</td></tr>
-                    <tr><th>Competencias clave</th><td>Confidencialidad, organización, equipo, comunicación</td></tr>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Datos del Puesto</span>
+                    <span class="card-badge">Ref. RRHH-ADM-2026</span>
+                </div>
+                <table>
+                    <tr><th>Empresa</th><td>Grupo Empresarial Nexus, S.A.</td></tr>
+                    <tr><th>Ubicación</th><td>Icod de los Vinos, Tenerife</td></tr>
+                    <tr><th>Plantilla</th><td>85 empleados</td></tr>
+                    <tr><th>Contrato</th><td>Indefinido · Jornada completa</td></tr>
+                    <tr><th>Retribución</th><td>18.000€ - 22.000€ brutos/año</td></tr>
+                    <tr><th>Incorporación</th><td>Inmediata</td></tr>
                 </table>
             </div>
-            <div>
-                <h3>Peso en la selección</h3>
-                <ul style="margin-left:1.5rem; color:#2b4a6b;">
-                    <li>🔒 confidencialidad · determinante</li>
-                    <li>📋 organización y detalle · alto</li>
-                    <li>💻 competencias digitales · muy valorado</li>
-                    <li>⚖️ trabajo bajo presión · relevante</li>
-                    <li>🗣️ comunicación asertiva · clave</li>
-                </ul>
-                <div style="background:#ecf3fa; padding:1rem; border-radius:12px; margin-top:1rem;">
-                    <p style="font-size:0.95rem;"><span class="badge">influencia directa</span> reclutamiento externo, pruebas técnicas, entrevista por competencias.</p>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Requisitos Imprescindibles</span>
+                    <span class="card-badge primary">Obligatorios</span>
+                </div>
+                <table>
+                    <tr><th>Titulación</th><td>CFGS Administración, Asistencia a Dirección o equivalente</td></tr>
+                    <tr><th>Experiencia</th><td>Mínimo 1 año en funciones administrativas</td></tr>
+                    <tr><th>Software</th><td>Microsoft Office, A3/NominaWin o Sage</td></tr>
+                    <tr><th>Idiomas</th><td>Inglés nivel B1 acreditado</td></tr>
+                    <tr><th>Disponibilidad</th><td>Incorporación en máximo 15 días</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Competencias Clave y Peso en la Selección</span>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <ul class="feature-list">
+                        <li>Confidencialidad y ética profesional (Determinante)</li>
+                        <li>Organización, planificación y atención al detalle (Alto)</li>
+                        <li>Competencias digitales y adaptabilidad tecnológica (Muy valorado)</li>
+                        <li>Comunicación asertiva y trabajo en equipo (Clave)</li>
+                        <li>Gestión de prioridades bajo presión (Relevante)</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-title">📋 Criterios de Valoración</div>
+                    <div class="info-box-content">
+                        Estos criterios influirán directamente en: reclutamiento externo, diseño de pruebas técnicas y estructura de la entrevista por competencias.
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- PANEL 2 - RECLUTAMIENTO -->
-    <div id="panel-reclutamiento" class="panel">
-        <h2>Reclutamiento externo · fuentes</h2>
+    <section id="panel-reclutamiento" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Estrategia de Reclutamiento Externo</h2>
+            <p class="panel-subtitle">Canales de difusión, optimización de la oferta y simulación de anuncios</p>
+        </div>
+        
         <div class="grid-2">
-            <div>
-                <h3>Canales</h3>
-                <table class="table-mini">
-                    <tr><td>InfoJobs/Indeed</td><td>📢 líder perfiles adm.</td></tr>
-                    <tr><td>LinkedIn</td><td>🔍 candidatos pasivos</td></tr>
-                    <tr><td>SEPE/SAE</td><td>🏛️ servicio canario</td></tr>
-                    <tr><td>Centros FP</td><td>🎓 IES Icod, La Orotava</td></tr>
-                    <tr><td>Web corporativa</td><td>🌐 nexus-group.es</td></tr>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Canales de Difusión</span>
+                </div>
+                <table>
+                    <tr><td><strong>InfoJobs / Indeed</strong></td><td>📢 Máximo alcance para perfiles administrativos</td></tr>
+                    <tr><td><strong>LinkedIn Recruiter</strong></td><td>🔍 Búsqueda proactiva de candidatos pasivos</td></tr>
+                    <tr><td><strong>SEPE / SAE</strong></td><td>🏛️ Colaboración con servicios públicos de empleo canarios</td></tr>
+                    <tr><td><strong>Centros de FP</strong></td><td>🎓 IES Icod, La Orotava, Campus Capacita</td></tr>
+                    <tr><td><strong>Web Corporativa</strong></td><td>🌐 nexus-group.es/trabaja-con-nosotros</td></tr>
+                    <tr><td><strong>Red de referidos</strong></td><td>👥 Programa interno de recomendación de empleados</td></tr>
                 </table>
             </div>
+            
             <div>
-                <h3>Oferta destacada</h3>
-                <div style="background:#f3f7fd; padding:1.2rem; border-radius:1rem;">
-                    <p><strong>ADMINISTRATIVO/A RRHH</strong> · indefinido · Icod · 18-22k€</p>
-                    <p><small>Incorporación inmediata · funciones: selección, nóminas, contratos, RGPD · enviar CV a seleccion@nexus-group.es (asunto RRHH-ADM-2026)</small></p>
-                    <span class="badge">plazo 20/03/2026</span>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Oferta Destacada</span>
+                        <span class="card-badge success">Activa</span>
+                    </div>
+                    <div style="background: var(--nexus-gray-50); padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--nexus-gray-200);">
+                        <p style="font-weight: 600; color: var(--nexus-gray-900); margin-bottom: 0.5rem;">
+                            ADMINISTRATIVO/A RRHH
+                        </p>
+                        <p style="font-size: 0.9rem; color: var(--nexus-gray-600); margin-bottom: 1rem;">
+                            Contrato indefinido · Icod de los Vinos · 18-22k€ brutos/año
+                        </p>
+                        <p style="font-size: 0.9rem; color: var(--nexus-gray-700); margin-bottom: 1rem;">
+                            <strong>Funciones:</strong> Gestión de selección, nóminas, contratos, formación y cumplimiento RGPD.
+                        </p>
+                        <p style="font-size: 0.85rem; color: var(--nexus-gray-500);">
+                            📧 seleccion@nexus-group.es · Asunto: <code>RRHH-ADM-2026</code>
+                        </p>
+                        <span class="badge warning" style="margin-top: 1rem;">⏰ Plazo: 20/03/2026</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">✏️ Simulador de Anuncio</span>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--nexus-gray-600); margin-bottom: 1rem;">
+                        Redacta un extracto atractivo (máx. 300 caracteres):
+                    </p>
+                    <textarea id="anuncioSim" placeholder="Ej: Buscamos persona proactiva y organizada, con experiencia en administración de personal y dominio de Office. Ofrecemos estabilidad, formación continua y entorno de trabajo colaborativo..."></textarea>
+                    <button class="btn btn-secondary btn-sm" onclick="alert('✓ Borrador guardado en memoria temporal')">
+                        💾 Guardar borrador
+                    </button>
                 </div>
             </div>
         </div>
-        <div style="margin-top:1.5rem; background:#e9f0f7; padding:1rem 1.5rem; border-radius:20px;">
-            <p>✏️ <strong>Simula tu anuncio:</strong> escribe un breve extracto (máx. 300 caracteres).</p>
-            <textarea id="anuncioSim" placeholder="Ej: Buscamos persona proactiva, organizada, con experiencia en administración de personal..."></textarea>
-            <button class="btn-outline" onclick="alert('Texto guardado (simulación)')">guardar borrador</button>
-        </div>
-    </div>
+    </section>
 
     <!-- PANEL 3 - PRESELECCIÓN -->
-    <div id="panel-preseleccion" class="panel">
-        <h2>Cribado + entrevista telefónica</h2>
+    <section id="panel-preseleccion" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Cribado Curricular y Entrevista Telefónica</h2>
+            <p class="panel-subtitle">Baremo objetivo de CVs y guion estandarizado para screening inicial</p>
+        </div>
+        
         <div class="grid-2">
-            <div>
-                <h3>Baremo CV (máx 10)</h3>
-                <table class="table-mini">
-                    <tr><td>Experiencia RRHH</td><td>0-3 pt</td></tr>
-                    <tr><td>Software RRHH</td><td>0-2 pt</td></tr>
-                    <tr><td>Inglés (B1=1; B2=1,5; C1+=2)</td><td>0-2 pt</td></tr>
-                    <tr><td>Formación complementaria</td><td>0-1,5 pt</td></tr>
-                    <tr><td>Presentación CV</td><td>0-1,5 pt</td></tr>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Baremo de Valoración de CV</span>
+                    <span class="card-badge">Máx. 10 puntos</span>
+                </div>
+                <table>
+                    <tr><td>Experiencia específica en RRHH</td><td><strong>0-3 pt</strong></td></tr>
+                    <tr><td>Dominio de software de gestión (A3/Sage)</td><td><strong>0-2 pt</strong></td></tr>
+                    <tr><td>Nivel de inglés (B1=1; B2=1.5; C1+=2)</td><td><strong>0-2 pt</strong></td></tr>
+                    <tr><td>Formación complementaria relevante</td><td><strong>0-1.5 pt</strong></td></tr>
+                    <tr><td>Calidad formal y estructura del CV</td><td><strong>0-1.5 pt</strong></td></tr>
                 </table>
-                <p style="margin-top:1rem">🔹 Pasan 8-10 candidatos con ≥5 puntos.</p>
+                <div class="info-box" style="margin-top: 1rem;">
+                    <div class="info-box-title">🎯 Criterio de Corte</div>
+                    <div class="info-box-content">
+                        Avanzan a entrevista telefónica los candidatos con <strong>≥5 puntos</strong>. Objetivo: preseleccionar 8-10 perfiles.
+                    </div>
+                </div>
             </div>
-            <div>
-                <h3>Guion entrevista telefónica</h3>
-                <ul style="font-size:0.95rem; list-style-type: none; padding-left:0;">
-                    <li>📞 1. ¿Interés / disponibilidad?</li>
-                    <li>💰 2. Pretensión salarial (banda 18-22k)</li>
-                    <li>📋 3. Experiencia (funciones, motivo salida)</li>
-                    <li>🖥️ 4. Conocimiento A3/Sage/Excel</li>
-                    <li>🎯 5. Motivación / expectativas</li>
-                    <li>🇬🇧 6. Uso inglés laboral</li>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Guion Entrevista Telefónica</span>
+                    <span class="card-badge secondary">15-20 min</span>
+                </div>
+                <ul class="feature-list warning">
+                    <li>📞 Motivación e interés por el puesto / Disponibilidad</li>
+                    <li>💰 Pretensiones salariales (validar banda 18-22k€)</li>
+                    <li>📋 Experiencia previa: funciones, logros, motivo de salida</li>
+                    <li>🖥️ Conocimiento práctico de A3/Sage/Excel avanzado</li>
+                    <li>🎯 Expectativas profesionales y alineación con valores Nexus</li>
+                    <li>🇬🇧 Uso del inglés en entorno laboral (situacional)</li>
                 </ul>
             </div>
         </div>
-        <div style="margin-top:2rem; background:#f4f9ff; padding:1.5rem; border-radius:1rem;">
-            <h3 style="margin-top:0;">Checklist cribado (simulación)</h3>
-            <div class="checklist-item"><input type="checkbox"> titulación requerida (CFGS)</div>
-            <div class="checklist-item"><input type="checkbox"> experiencia ≥1 año</div>
-            <div class="checklist-item"><input type="checkbox"> inglés B1 o superior</div>
-            <div class="checklist-item"><input type="checkbox"> CV sin errores ortográficos graves</div>
-            <div class="checklist-item"><input type="checkbox"> pretensiones dentro de banda</div>
-            <div class="checklist-item"><input type="checkbox"> disponibilidad máxima 15 días</div>
+        
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <span class="card-title">✓ Checklist de Cribado (Simulación)</span>
+            </div>
+            <div class="checklist">
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span class="checklist-label">Titulación requerida (CFGS Administración o equivalente)</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span class="checklist-label">Experiencia administrativa ≥1 año</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span class="checklist-label">Nivel de inglés B1 o superior (acreditable)</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span class="checklist-label">CV sin errores ortográficos o de formato graves</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span class="checklist-label">Pretensiones salariales dentro de banda establecida</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span class="checklist-label">Disponibilidad de incorporación ≤15 días</span>
+                </label>
+            </div>
         </div>
-    </div>
+    </section>
 
     <!-- PANEL 4 - PRUEBAS DE SELECCIÓN -->
-    <div id="panel-pruebas" class="panel">
-        <h2>Prueba técnica (Excel, redacción, procedimiento)</h2>
-        <div style="display:flex; gap:2rem; flex-wrap:wrap;">
-            <div style="flex:1; min-width:250px;">
-                <h3>📊 Parte A · Excel (4 pt)</h3>
-                <p>Calcular salario, filtrar, tabla dinámica</p>
-                <div class="rating-stars" id="excelRating">
-                    <button class="star-btn" data-value="1">1</button>
-                    <button class="star-btn" data-value="2">2</button>
-                    <button class="star-btn" data-value="3">3</button>
-                    <button class="star-btn" data-value="4">4</button>
+    <section id="panel-pruebas" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Pruebas Técnicas y de Competencias</h2>
+            <p class="panel-subtitle">Evaluación práctica de habilidades: Excel, redacción corporativa y procedimientos RRHH</p>
+        </div>
+        
+        <div class="grid-2">
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">📊 Parte A · Excel Avanzado</span>
+                        <span class="card-badge">4 puntos</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--nexus-gray-700); margin-bottom: 1rem;">
+                        Ejercicio práctico: cálculo de salarios, filtrado de datos, creación de tabla dinámica y formato profesional.
+                    </p>
+                    <div class="rating-stars" id="excelRating">
+                        <button class="star-btn" data-value="1">1</button>
+                        <button class="star-btn" data-value="2">2</button>
+                        <button class="star-btn" data-value="3">3</button>
+                        <button class="star-btn" data-value="4">4</button>
+                    </div>
                 </div>
-                <h3 style="margin-top:1.5rem;">📝 Parte B · redacción (3 pt)</h3>
-                <div class="rating-stars" id="redacRating">
-                    <button class="star-btn" data-value="1">1</button>
-                    <button class="star-btn" data-value="2">2</button>
-                    <button class="star-btn" data-value="3">3</button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">📝 Parte B · Redacción Corporativa</span>
+                        <span class="card-badge">3 puntos</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--nexus-gray-700); margin-bottom: 1rem;">
+                        Redactar una comunicación interna formal (ej: convocatoria de formación) con tono profesional y estructura adecuada.
+                    </p>
+                    <div class="rating-stars" id="redacRating">
+                        <button class="star-btn" data-value="1">1</button>
+                        <button class="star-btn" data-value="2">2</button>
+                        <button class="star-btn" data-value="3">3</button>
+                    </div>
                 </div>
-                <h3 style="margin-top:1.5rem;">⚙️ Parte C · proc. (3 pt)</h3>
-                <div class="rating-stars" id="procRating">
-                    <button class="star-btn" data-value="1">1</button>
-                    <button class="star-btn" data-value="2">2</button>
-                    <button class="star-btn" data-value="3">3</button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">⚙️ Parte C · Procedimientos RRHH</span>
+                        <span class="card-badge">3 puntos</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--nexus-gray-700); margin-bottom: 1rem;">
+                        Resolución de caso práctico: gestión de alta en Seguridad Social, cálculo de finiquito o protocolo de confidencialidad.
+                    </p>
+                    <div class="rating-stars" id="procRating">
+                        <button class="star-btn" data-value="1">1</button>
+                        <button class="star-btn" data-value="2">2</button>
+                        <button class="star-btn" data-value="3">3</button>
+                    </div>
                 </div>
             </div>
-            <div style="flex:1">
-                <div class="card-simple" style="background:#eaf1f9;">
-                    <p><strong>Puntuación mínima para continuar: 5/10</strong></p>
-                    <div id="techTotal" style="font-size:2rem; font-weight:300;">0.0</div>
-                    <button class="btn-outline" id="calcTech">calcular total</button>
+            
+            <div>
+                <div class="card" style="background: linear-gradient(135deg, rgba(13,59,102,0.05), rgba(26,95,122,0.05)); border-color: var(--nexus-primary);">
+                    <div class="card-header">
+                        <span class="card-title">📈 Resultado Prueba Técnica</span>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--nexus-gray-600); margin-bottom: 1rem;">
+                        <strong>Puntuación mínima para continuar:</strong> 5/10 puntos
+                    </p>
+                    <div class="total-box">
+                        <span class="total-label">Total obtenido:</span>
+                        <span class="total-value" id="techTotal">0.0</span>
+                    </div>
+                    <button class="btn btn-primary" id="calcTech" style="width: 100%; margin-top: 1rem;">
+                        🧮 Calcular puntuación
+                    </button>
                 </div>
-                <div style="margin-top:2rem;">
-                    <h3>🧩 Prueba de competencias (situaciones)</h3>
-                    <p><em>Ejemplo: “Compañero te pide salario de otro” · “Detectas error en carta despacho” …</em></p>
-                    <p style="font-size:0.9rem;">Valoración cualitativa: cada situación 0-2 pt (confidencialidad, asertividad).</p>
+                
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">🧩 Evaluación de Competencias</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--nexus-gray-700); margin-bottom: 1rem;">
+                        <strong>Situaciones tipo:</strong>
+                    </p>
+                    <ul style="font-size: 0.9rem; color: var(--nexus-gray-600); padding-left: 1.25rem; margin-bottom: 1rem;">
+                        <li style="margin-bottom: 0.5rem;">"Un compañero te solicita información salarial de otro empleado"</li>
+                        <li style="margin-bottom: 0.5rem;">"Detectas un error en una carta de despido ya enviada"</li>
+                        <li>"Debes gestionar una reclamación de un empleado con tono asertivo"</li>
+                    </ul>
+                    <p style="font-size: 0.85rem; color: var(--nexus-gray-500);">
+                        💡 <strong>Valoración cualitativa:</strong> Cada situación se puntúa 0-2 puntos según confidencialidad, asertividad y resolución.
+                    </p>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- PANEL 5 - ENTREVISTA -->
-    <div id="panel-entrevista" class="panel">
-        <h2>Entrevista presencial estructurada</h2>
-        <p><strong>Guion mixto</strong> (45 min · dos entrevistadores)</p>
+    <section id="panel-entrevista" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Entrevista Presencial Estructurada</h2>
+            <p class="panel-subtitle">Guion mixto por competencias · 45 minutos · Dos entrevistadores</p>
+        </div>
+        
         <div class="grid-2">
-            <div>
-                <h3>Bloques</h3>
-                <ul>
-                    <li>1. Acogida (5')</li>
-                    <li>2. Trayectoria (10')</li>
-                    <li>3. Competencias (15') · confidencialidad, organización, conflicto</li>
-                    <li>4. Conocimientos técnicos/motivación (10')</li>
-                    <li>5. Turno candidato (5')</li>
-                </ul>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Estructura de la Entrevista</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">00:00 - 00:05</div>
+                        <div class="timeline-content"><strong>Acogida:</strong> Presentación, explicación del proceso y creación de clima de confianza</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">00:05 - 00:15</div>
+                        <div class="timeline-content"><strong>Trayectoria:</strong> Repaso de experiencia profesional, logros y motivaciones de cambio</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">00:15 - 00:30</div>
+                        <div class="timeline-content"><strong>Competencias:</strong> Preguntas STAR sobre confidencialidad, organización y gestión de conflictos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">00:30 - 00:40</div>
+                        <div class="timeline-content"><strong>Técnico/Motivación:</strong> Conocimientos específicos del puesto y alineación con cultura Nexus</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">00:40 - 00:45</div>
+                        <div class="timeline-content"><strong>Cierre:</strong> Turno de preguntas del candidato y explicación de siguientes pasos</div>
+                    </div>
+                </div>
             </div>
+            
             <div>
-                <h3>💬 Pregunta clave ejemplo</h3>
-                <p style="background:#f0f5fc; padding:1rem; border-radius:14px;">"Cuénteme una situación en la que haya manejado información confidencial. ¿Cómo lo gestionó?"</p>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">💬 Pregunta Clave Ejemplo</span>
+                    </div>
+                    <div style="background: var(--nexus-gray-50); padding: 1.25rem; border-radius: var(--radius); border-left: 3px solid var(--nexus-secondary);">
+                        <p style="font-style: italic; color: var(--nexus-gray-800); margin-bottom: 0.75rem;">
+                            "Cuénteme una situación concreta en la que haya manejado información confidencial o sensible. ¿Qué protocolos siguió y cómo gestionó posibles presiones?"
+                        </p>
+                        <span class="badge primary">🎯 Evalúa: Ética profesional + Protocolos RGPD + Asertividad</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">📋 Ficha de Valoración</span>
+                        <span class="card-badge">100 puntos</span>
+                    </div>
+                    <div id="entrevistaFicha">
+                        <div class="rating-container"><span class="rating-label">Presentación y comunicación verbal</span><div class="rating-stars" data-max="10" data-cat="pres"></div></div>
+                        <div class="rating-container"><span class="rating-label">Comunicación no verbal y escucha activa</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Adecuación de experiencia al puesto</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Confidencialidad y discreción profesional</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Organización, planificación y detalle</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Resolución de problemas y toma de decisiones</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Trabajo en equipo y colaboración</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Motivación y alineación con valores Nexus</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Competencias digitales y adaptabilidad</span><div class="rating-stars" data-max="10"></div></div>
+                        <div class="rating-container"><span class="rating-label">Ajuste cultural y proyección a largo plazo</span><div class="rating-stars" data-max="10"></div></div>
+                    </div>
+                    <div class="total-box" id="entrevistaTotalDisplay">
+                        <span class="total-label">Puntuación total:</span>
+                        <span class="total-value"><span>0</span>/100</span>
+                    </div>
+                    <button class="btn btn-primary" id="calcEntrevista" style="width: 100%; margin-top: 1rem;">
+                        🔄 Actualizar puntuación
+                    </button>
+                </div>
             </div>
         </div>
-        <h3 style="margin-top:1.5rem;">Ficha de valoración (interactiva)</h3>
-        <div id="entrevistaFicha">
-            <!-- diez items -->
-            <div class="rating-item"><span>Presentación / comunicación</span> <div class="rating-stars" data-max="10" data-cat="pres"></div></div>
-            <div class="rating-item"><span>Comunicación no verbal</span> <div class="rating-stars" data-max="10" data-cat="verbal"></div></div>
-            <div class="rating-item"><span>Adecuación experiencia</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Confidencialidad / discreción</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Organización / planificación</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Resolución problemas</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Trabajo en equipo</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Motivación por el puesto</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Competencias digitales</span> <div class="rating-stars" data-max="10"></div></div>
-            <div class="rating-item"><span>Ajuste cultural</span> <div class="rating-stars" data-max="10"></div></div>
-        </div>
-        <div class="total-box" id="entrevistaTotalDisplay">Total: <span>0</span>/100</div>
-        <button class="btn-outline" id="calcEntrevista">refrescar puntuación</button>
-    </div>
+    </section>
 
-    <!-- PANEL 6 - DECISIÓN FINAL Y OFERTA -->
-    <div id="panel-decision" class="panel">
-        <h2>Decisión final · comunicación</h2>
-        <div class="card-simple">
-            <p><strong>Candidata seleccionada (ejemplo):</strong> Laura Sánchez Domínguez</p>
-            <table class="table-mini">
-                <tr><td>Prueba técnica</td><td>8,5/10</td></tr>
-                <tr><td>Competencias</td><td>Perfil muy adecuado</td></tr>
-                <tr><td>Entrevista</td><td>82/100</td></tr>
-                <tr><td>Cribado</td><td>9/10</td></tr>
-            </table>
-            <p style="margin-top:1rem"><span class="badge">fortalezas</span> Excel, confidencialidad, comunicación · <span class="badge">mejora</span> software A3 (formación 5 días)</p>
+    <!-- PANEL 6 - DECISIÓN FINAL -->
+    <section id="panel-decision" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Decisión Final y Comunicación</h2>
+            <p class="panel-subtitle">Análisis comparativo, selección del candidato y gestión de la oferta</p>
         </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Candidato Seleccionado (Ejemplo)</span>
+                <span class="card-badge success">Recomendado</span>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <p style="font-weight: 600; font-size: 1.1rem; color: var(--nexus-gray-900); margin-bottom: 1rem;">
+                        Laura Sánchez Domínguez
+                    </p>
+                    <table>
+                        <tr><th>Prueba técnica</th><td><strong>8,5/10</strong> ✅</td></tr>
+                        <tr><th>Evaluación competencias</th><td>Perfil muy adecuado</td></tr>
+                        <tr><th>Entrevista presencial</th><td><strong>82/100</strong> ✅</td></tr>
+                        <tr><th>Cribado curricular</th><td><strong>9/10</strong> ✅</td></tr>
+                        <tr><th><span style="color: var(--nexus-primary);">Puntuación global</span></th><td><strong style="color: var(--success); font-size: 1.1rem;">88/100</strong></td></tr>
+                    </table>
+                </div>
+                <div>
+                    <div style="background: var(--nexus-gray-50); padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem;">
+                        <p style="font-weight: 500; color: var(--nexus-gray-800); margin-bottom: 0.5rem;">✨ Fortalezas destacadas</p>
+                        <ul style="font-size: 0.9rem; color: var(--nexus-gray-700); padding-left: 1.25rem;">
+                            <li>Dominio avanzado de Excel y herramientas ofimáticas</li>
+                            <li>Alta sensibilidad hacia la confidencialidad y ética profesional</li>
+                            <li>Comunicación clara, asertiva y orientada a resultados</li>
+                        </ul>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.08); padding: 1rem; border-radius: var(--radius); border-left: 3px solid var(--warning);">
+                        <p style="font-weight: 500; color: var(--nexus-gray-800); margin-bottom: 0.5rem;">📚 Plan de desarrollo</p>
+                        <p style="font-size: 0.9rem; color: var(--nexus-gray-700);">
+                            Formación intensiva de 5 días en software A3/NominaWin para acelerar la curva de aprendizaje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <div class="grid-2">
-            <div>
-                <h3>📨 carta de aceptación</h3>
-                <textarea>Estimada Sra. Sánchez, nos complace comunicarle que ha sido seleccionada. Fecha incorporación 14/04/2026, salario 19.500€…</textarea>
-                <button class="btn-outline" style="margin-top:0.5rem;">✉️ simular envío</button>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📨 Carta de Oferta</span>
+                </div>
+                <textarea>Estimada Sra. Sánchez,
+
+Tras valorar su candidatura en el proceso de selección para el puesto de Administrativo/a RRHH, nos complace comunicarle que ha sido seleccionada para incorporarse a Grupo Empresarial Nexus, S.A.
+
+Detalles de la oferta:
+• Contrato: Indefinido, jornada completa
+• Incorporación: 14 de abril de 2026
+• Retribución: 19.500€ brutos anuales + beneficios
+• Ubicación: Icod de los Vinos, Tenerife
+
+Quedamos a la espera de su confirmación antes del 10/04/2026.
+
+Atentamente,
+Departamento de Recursos Humanos
+Grupo Empresarial Nexus</textarea>
+                <button class="btn btn-primary btn-sm" style="margin-top: 0.75rem;">✉️ Simular envío</button>
             </div>
-            <div>
-                <h3>📬 comunicación no selección</h3>
-                <textarea>Estimado/a candidato/a, agradecemos su participación, pero hemos optado por otro perfil…</textarea>
-                <button class="btn-outline" style="margin-top:0.5rem;">guardar modelo</button>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📬 Comunicación No Selección</span>
+                </div>
+                <textarea>Estimado/a candidato/a,
+
+En primer lugar, agradecerle su interés y el tiempo dedicado a participar en nuestro proceso de selección para el puesto de Administrativo/a RRHH.
+
+Tras una valoración exhaustiva de todos los perfiles, le informamos que en esta ocasión hemos optado por otro candidato/a cuyas competencias se ajustan más estrechamente a las necesidades específicas del puesto en este momento.
+
+Su currículum permanecerá en nuestra base de datos (con su consentimiento) por un período de 12 meses para futuras vacantes que puedan encajar con su perfil profesional.
+
+Le deseamos mucho éxito en su búsqueda laboral.
+
+Atentamente,
+Departamento de Recursos Humanos
+Grupo Empresarial Nexus</textarea>
+                <button class="btn btn-outline btn-sm" style="margin-top: 0.75rem;">💾 Guardar plantilla</button>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- PANEL 7 - INCORPORACIÓN Y ACOGIDA -->
-    <div id="panel-acogida" class="panel">
-        <h2>Plan de acogida · día 1</h2>
-        <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
-            <div style="flex:2">
-                <table class="table-mini">
-                    <tr><th>Hora</th><th>Actividad</th></tr>
-                    <tr><td>08:00</td><td>Recepción, tarjeta acceso, equipo</td></tr>
-                    <tr><td>08:30</td><td>Bienvenida equipo RRHH</td></tr>
-                    <tr><td>09:00</td><td>Firma contrato, acuerdo confidencialidad</td></tr>
-                    <tr><td>10:00</td><td>Tour instalaciones</td></tr>
-                    <tr><td>11:00</td><td>Formación A3 / sistemas</td></tr>
-                    <tr><td>13:00</td><td>Almuerzo con equipo</td></tr>
-                    <tr><td>15:00</td><td>Tareas supervisadas</td></tr>
-                    <tr><td>16:00</td><td>Reunión cierre</td></tr>
+    <!-- PANEL 7 - ACOGIDA -->
+    <section id="panel-acogida" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Plan de Acogida e Incorporación</h2>
+            <p class="panel-subtitle">Experiencia del primer día y seguimiento del periodo de prueba</p>
+        </div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🗓️ Agenda Día 1</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">08:00</div>
+                        <div class="timeline-content">Recepción, entrega de credenciales, configuración de equipo y accesos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">08:30</div>
+                        <div class="timeline-content">Bienvenida formal con el equipo de RRHH y presentación de roles</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">09:00</div>
+                        <div class="timeline-content">Firma de documentación contractual y acuerdo de confidencialidad</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">10:00</div>
+                        <div class="timeline-content">Tour guiado por instalaciones y presentación de departamentos clave</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">11:00</div>
+                        <div class="timeline-content">Formación inicial en sistemas corporativos (A3, intranet, protocolos)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">13:00</div>
+                        <div class="timeline-content">Almuerzo de bienvenida con el equipo directo</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:00</div>
+                        <div class="timeline-content">Primera tarea supervisada: gestión de documentación básica</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">16:00</div>
+                        <div class="timeline-content">Reunión de cierre: resolución de dudas y planificación del día 2</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">📘 Kit de Bienvenida</span>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Manual de acogida digital: historia, valores y cultura Nexus</li>
+                        <li>Organigrama actualizado y directorio de contactos clave</li>
+                        <li>Guía de procedimientos RRHH y políticas internas</li>
+                        <li>Protocolo RGPD y buenas prácticas de confidencialidad</li>
+                        <li>Beneficios sociales, formación y desarrollo profesional</li>
+                        <li>Preguntas frecuentes y canales de soporte interno</li>
+                    </ul>
+                    <div class="checklist" style="margin-top: 1rem;">
+                        <label class="checklist-item">
+                            <input type="checkbox" checked disabled>
+                            <span class="checklist-label">Entregado en formato digital el día 1</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox">
+                            <span class="checklist-label">Firma de acuse de recibo y conformidad</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">📊 Seguimiento Periodo de Prueba</span>
+                        <span class="card-badge secondary">3 meses</span>
+                    </div>
+                    <ul style="font-size: 0.95rem; color: var(--nexus-gray-700); padding-left: 1.25rem;">
+                        <li style="margin-bottom: 0.75rem;"><strong>Semanal:</strong> Reunión breve con tutora asignada para resolver dudas</li>
+                        <li style="margin-bottom: 0.75rem;"><strong>Mes 1:</strong> Evaluación informal de adaptación y primeros logros</li>
+                        <li style="margin-bottom: 0.75rem;"><strong>Mes 2:</strong> Revisión de objetivos intermedios y plan de desarrollo</li>
+                        <li><strong>Semana 12:</strong> Evaluación formal y decisión de consolidación del contrato</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANEL 8 - REGISTRO -->
+    <section id="panel-archivo" class="panel" role="tabpanel">
+        <div class="panel-header">
+            <h2>Gestión Documental y Cumplimiento Normativo</h2>
+            <p class="panel-subtitle">Archivo digital, control de accesos y plazos de conservación conforme a RGPD/LOPDGDD</p>
+        </div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📁 Estructura de Expedientes Digitales</span>
+                </div>
+                <div style="background: var(--nexus-gray-50); padding: 1.25rem; border-radius: var(--radius); margin-bottom: 1rem;">
+                    <p style="font-weight: 500; color: var(--nexus-gray-800); margin-bottom: 0.75rem;">Carpetas por candidato:</p>
+                    <ul style="font-size: 0.9rem; color: var(--nexus-gray-700); padding-left: 1.25rem;">
+                        <li style="margin-bottom: 0.4rem;">📄 <strong>01_Candidatura:</strong> CV, carta, consentimiento tratamiento datos</li>
+                        <li style="margin-bottom: 0.4rem;">📋 <strong>02_Proceso:</strong> Baremos, pruebas, actas de entrevista</li>
+                        <li style="margin-bottom: 0.4rem;">✍️ <strong>03_Contratación:</strong> Oferta, contrato, documentación laboral</li>
+                        <li>📈 <strong>04_Seguimiento:</strong> Evaluaciones periodo prueba, formación</li>
+                    </ul>
+                </div>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <span class="badge primary">🔐 Responsable RRHH: Acceso total</span>
+                    <span class="badge">👤 Auxiliar administrativo: Acceso limitado</span>
+                    <span class="badge">🔍 Auditoría: Registro de accesos</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🗓️ Plazos de Conservación</span>
+                </div>
+                <table>
+                    <tr><td>CVs de candidatos no seleccionados</td><td><strong>12 meses</strong> (con consentimiento explícito)</td></tr>
+                    <tr><td>Documentación contractual y evaluaciones</td><td><strong>4 años</strong> tras finalización de relación laboral</td></tr>
+                    <tr><td>Registros de formación y prevención</td><td><strong>5 años</strong> mínimo</td></tr>
+                    <tr><td>Consentimientos RGPD</td><td><strong>Hasta revocación</strong> + plazo legal aplicable</td></tr>
                 </table>
-            </div>
-            <div style="flex:1">
-                <h3>📘 manual de bienvenida</h3>
-                <p>historia, valores, organigrama, funciones, RGPD, beneficios, FAQs</p>
-                <div class="checklist-item"><input type="checkbox" checked> entregado día 1</div>
-                <div class="checklist-item"><input type="checkbox"> firma acuse</div>
+                <div class="info-box" style="margin-top: 1rem;">
+                    <div class="info-box-title">⚖️ Cumplimiento Normativo</div>
+                    <div class="info-box-content">
+                        Tratamiento de datos conforme a Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD). Derechos de acceso, rectificación, supresión, portabilidad y oposición garantizados.
+                    </div>
+                </div>
             </div>
         </div>
-        <h3 style="margin-top:2rem;">seguimiento periodo prueba (3 meses)</h3>
-        <ul>
-            <li>reuniones semanales tutora</li>
-            <li>evaluación informal mes 1</li>
-            <li>evaluación formal semana 12</li>
-        </ul>
-    </div>
+        
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <span class="card-title">🔐 Buenas Prácticas de Seguridad</span>
+            </div>
+            <div class="grid-3">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔑</div>
+                    <p style="font-weight: 500; color: var(--nexus-gray-800);">Autenticación</p>
+                    <p style="font-size: 0.9rem; color: var(--nexus-gray-600);">Acceso con credenciales únicas y MFA para datos sensibles</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🗂️</div>
+                    <p style="font-weight: 500; color: var(--nexus-gray-800);">Clasificación</p>
+                    <p style="font-size: 0.9rem; color: var(--nexus-gray-600);">Etiquetado automático según nivel de confidencialidad</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🗑️</div>
+                    <p style="font-weight: 500; color: var(--nexus-gray-800);">Eliminación</p>
+                    <p style="font-size: 0.9rem; color: var(--nexus-gray-600);">Borrado seguro automatizado al vencer plazos legales</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <!-- PANEL 8 - REGISTRO Y ARCHIVO -->
-    <div id="panel-archivo" class="panel">
-        <h2>Documentación y RGPD</h2>
-        <div class="grid-2">
-            <div>
-                <h3>📁 expedientes digitales</h3>
-                <p>Carpetas: candidatura / contratación / seguimiento · acceso restringido</p>
-                <p><span class="badge">responsable RRHH</span> acceso total · <span class="badge">auxiliar</span> limitado</p>
-            </div>
-            <div>
-                <h3>🗓️ plazos conservación</h3>
-                <table class="table-mini">
-                    <tr><td>CV no seleccionados</td><td>12 meses (con consentimiento)</td></tr>
-                    <tr><td>contrato + eval.</td><td>4 años tras cese</td></tr>
-                </table>
-            </div>
+    <!-- Footer corporativo -->
+    <footer class="footer">
+        <div class="footer-copyright">
+            <span>© 2026 Grupo Empresarial Nexus, S.A.</span>
+            <span>·</span>
+            <span>Departamento de Recursos Humanos</span>
         </div>
-        <div style="background:#eef3f9; padding:1rem; border-radius:1rem; margin-top:1.5rem;">
-            <p>⚖️ tratamiento conforme RGPD/LOPDGDD · derecho de acceso, rectificación, supresión.</p>
+        <div class="footer-links">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Aviso Legal</a>
+            <a href="#">Soporte Técnico</a>
         </div>
-    </div>
-
-    <!-- pie sutil -->
-    <div style="padding: 1rem 2.5rem 2rem; border-top:1px solid #e0e8f2; color:#6f85a0; font-size:0.9rem;">
-        ⚡ proceso interactivo · AE2 Nexus · creativo no chilloso · diseño sobrio · funcional
-    </div>
+    </footer>
 </div>
 
 <script>
     (function() {
-        // tabs
+        // Gestión de pestañas con accesibilidad
         const tabs = document.querySelectorAll('.tab-btn');
         const panels = document.querySelectorAll('.panel');
+        
         tabs.forEach(btn => {
             btn.addEventListener('click', () => {
-                tabs.forEach(b => b.classList.remove('active'));
+                // Actualizar estado de tabs
+                tabs.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
                 btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                
+                // Mostrar panel correspondiente
                 panels.forEach(p => p.classList.remove('active'));
-                document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+                document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+                
+                // Scroll suave al inicio del panel en móvil
+                if (window.innerWidth < 768) {
+                    document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Navegación por teclado
+            btn.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const currentIndex = Array.from(tabs).indexOf(btn);
+                    const nextIndex = e.key === 'ArrowRight' 
+                        ? (currentIndex + 1) % tabs.length 
+                        : (currentIndex - 1 + tabs.length) % tabs.length;
+                    tabs[nextIndex].focus();
+                    tabs[nextIndex].click();
+                }
             });
         });
 
-        // estrellitas panel 4 (prueba técnica)
+        // Sistema de estrellas reutilizable
         function setupStars(containerId, max) {
             const btns = document.querySelectorAll(`#${containerId} .star-btn`);
             btns.forEach(b => {
                 b.addEventListener('click', (e) => {
                     const val = parseInt(e.target.dataset.value);
                     btns.forEach(btn => btn.classList.remove('selected'));
-                    for (let i=0; i<val; i++) {
+                    for (let i = 0; i < val; i++) {
                         btns[i].classList.add('selected');
+                    }
+                });
+                
+                // Accesibilidad: permitir selección con teclado
+                b.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        b.click();
                     }
                 });
             });
         }
-        setupStars('excelRating',4);
-        setupStars('redacRating',3);
-        setupStars('procRating',3);
+        
+        // Inicializar estrellas para pruebas técnicas
+        setupStars('excelRating', 4);
+        setupStars('redacRating', 3);
+        setupStars('procRating', 3);
 
-        document.getElementById('calcTech').addEventListener('click', ()=>{
-            let total = 0;
+        // Cálculo de puntuación técnica
+        document.getElementById('calcTech').addEventListener('click', () => {
             const getSelected = (containerId) => {
-                const sel = document.querySelectorAll(`#${containerId} .star-btn.selected`);
-                return sel.length;
+                return document.querySelectorAll(`#${containerId} .star-btn.selected`).length;
             };
-            total += getSelected('excelRating');
-            total += getSelected('redacRating');
-            total += getSelected('procRating');
-            document.getElementById('techTotal').innerText = total.toFixed(1);
+            
+            const total = getSelected('excelRating') + getSelected('redacRating') + getSelected('procRating');
+            const display = document.getElementById('techTotal');
+            display.textContent = total.toFixed(1);
+            
+            // Feedback visual según resultado
+            display.classList.remove('warning', 'success');
+            if (total >= 8) display.classList.add('success');
+            else if (total < 5) display.classList.add('warning');
         });
 
-        // entrevista ficha: generar estrellas (10 puntos cada ítem)
+        // Generar estrellas para ficha de entrevista (10 items x 10 puntos)
         function initEntrevistaStars() {
             const containers = document.querySelectorAll('#entrevistaFicha .rating-stars');
             containers.forEach(cont => {
-                const max = 10;
-                for (let i=1; i<=10; i++) {
+                for (let i = 1; i <= 10; i++) {
                     const btn = document.createElement('button');
+                    btn.type = 'button';
                     btn.classList.add('star-btn');
                     btn.textContent = i;
                     btn.dataset.val = i;
+                    btn.setAttribute('aria-label', `Puntuar ${i} de 10`);
+                    
                     btn.addEventListener('click', function(e) {
                         const val = parseInt(e.target.dataset.val);
                         const siblings = e.target.parentElement.querySelectorAll('.star-btn');
                         siblings.forEach(b => b.classList.remove('selected'));
-                        for (let j=0; j<val; j++) {
+                        for (let j = 0; j < val; j++) {
                             siblings[j].classList.add('selected');
                         }
                     });
+                    
                     cont.appendChild(btn);
                 }
             });
         }
         initEntrevistaStars();
 
-        document.getElementById('calcEntrevista').addEventListener('click', ()=>{
+        // Cálculo de puntuación de entrevista
+        document.getElementById('calcEntrevista').addEventListener('click', () => {
             let sum = 0;
             document.querySelectorAll('#entrevistaFicha .rating-stars').forEach(cont => {
                 sum += cont.querySelectorAll('.star-btn.selected').length;
             });
-            document.querySelector('#entrevistaTotalDisplay span').innerText = sum;
+            
+            const display = document.querySelector('#entrevistaTotalDisplay .total-value span');
+            display.textContent = sum;
+            
+            // Feedback visual
+            const valueEl = display.parentElement;
+            valueEl.classList.remove('warning', 'success');
+            if (sum >= 80) valueEl.classList.add('success');
+            else if (sum < 60) valueEl.classList.add('warning');
         });
 
-        // pequeños detalles: checkboxes simulados, textarea placeholder funcional.
+        // Mejora UX: guardar estado de checkboxes en sesión
+        document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', function() {
+                // Simulación: en producción se guardaría en localStorage o backend
+                console.log(`Checkbox "${this.nextElementSibling.textContent.trim()}" = ${this.checked}`);
+            });
+        });
+
+        // Prevención de envío accidental en textareas
+        document.querySelectorAll('textarea').forEach(ta => {
+            ta.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    // Simular guardado con atajo Ctrl+Enter / Cmd+Enter
+                    const btn = ta.nextElementSibling;
+                    if (btn && btn.tagName === 'BUTTON') btn.click();
+                }
+            });
+        });
+
+        // Indicador de progreso (opcional, para futuras mejoras)
+        function updateProgress() {
+            const activeIndex = Array.from(panels).findIndex(p => p.classList.contains('active'));
+            const progress = ((activeIndex + 1) / panels.length) * 100;
+            // Se podría añadir una barra de progreso en el header si se desea
+            return progress;
+        }
+
+        // Inicialización
+        console.log('✅ Módulo Nexus HR cargado · v2.1 · Diseño corporativo profesional');
     })();
 </script>
 </body>
